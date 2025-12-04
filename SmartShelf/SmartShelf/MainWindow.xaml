@@ -1,0 +1,247 @@
+﻿<Window x:Class="SmartShelf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SmartShelf" 
+        xmlns:viewmodels="clr-namespace:SmartShelf.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:MainVM}"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        
+        Title="{Binding MainWindowTitle}" Height="550" Width="800" SizeChanged="Window_SizeChanged">
+    <Window.Resources>
+        <Style x:Key="RatioTextblockStyle" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="24"/>
+        </Style>
+        <Style x:Key="TitleTextblockStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="18"/>
+            <Setter Property="Foreground" Value="#565555"/>
+            <Setter Property="Margin" Value="10"/>
+        </Style>
+    </Window.Resources>
+    <Grid>        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.5*"/>
+            <ColumnDefinition Width="7*"/>
+            <ColumnDefinition Width="1.5*"/>
+        </Grid.ColumnDefinitions>
+        <Grid x:Name="MainContent" Grid.Column="1" Background="White" Margin="30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border x:Name="M1" Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,-1,-1"  BorderThickness="2" BorderBrush="Black">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" Background="{Binding BackgroundM11}">
+                        <TextBlock Text="M11" Style="{StaticResource TitleTextblockStyle}"/>
+                            <TextBlock Text="{Binding RatioM11}" Style="{StaticResource RatioTextblockStyle}"/>                            
+                    </Grid>
+                    <Grid Grid.Column="1">
+                        <Rectangle Width="1" Stroke="Gray" StrokeThickness="1"
+                                HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                                StrokeDashArray="8 13"/>
+                    </Grid>
+                    <Grid Grid.Column="2" Background="{Binding BackgroundM12}">
+                        <TextBlock Text="M12" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioM12}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>               
+                </Grid>                    
+            </Border>
+            <Border x:Name="M2" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,-1,-1,-1"   BorderThickness="2" BorderBrush="Black">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" Background="{Binding BackgroundM21}">
+                        <TextBlock Text="M21" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioM21}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                    <Grid Grid.Column="1">
+                        <Rectangle Width="1" Stroke="Gray" StrokeThickness="1"
+                                HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                                StrokeDashArray="8 13"/>
+                    </Grid>
+                    <Grid Grid.Column="2" Background="{Binding BackgroundM22}">
+                        <TextBlock Text="M22" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioM22}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Border x:Name="M3" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,-1,-1,-1"   BorderThickness="2" BorderBrush="Black">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" Background="{Binding BackgroundM31}">
+                        <TextBlock Text="M31" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioM31}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                    <Grid Grid.Column="1">
+                        <Rectangle Width="1" Stroke="Gray" StrokeThickness="1"
+                                HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                                StrokeDashArray="8 13"/>
+                    </Grid>
+                    <Grid Grid.Column="2" Background="{Binding BackgroundM32}">
+                        <TextBlock Text="M32" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioM32}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Border x:Name="M4" Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Margin="-1,-1,-1,-1"   BorderThickness="2" BorderBrush="Black">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" Background="{Binding BackgroundM41}">
+                        <TextBlock Text="M41" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioM41}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                    <Grid Grid.Column="1">
+                        <Rectangle Width="1" Stroke="Gray" StrokeThickness="1"
+                                HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                                StrokeDashArray="8 13"/>
+                    </Grid>
+                    <Grid Grid.Column="2" Background="{Binding BackgroundM42}">
+                        <TextBlock Text="M42" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioM42}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Border x:Name="M5" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" Margin="-1,-1,-1,-1"   BorderThickness="2" BorderBrush="Black">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" Background="{Binding BackgroundM51}">
+                        <TextBlock Text="M51" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioM51}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                    <Grid Grid.Column="1">
+                        <Rectangle Width="1" Stroke="Gray" StrokeThickness="1"
+                                HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                                StrokeDashArray="8 13"/>
+                    </Grid>
+                    <Grid Grid.Column="2" Background="{Binding BackgroundM52}">
+                        <TextBlock Text="M52" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioM52}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Border x:Name="S1" Grid.Row="1" Grid.Column="4" Margin="-1,-1,0,-1" BorderThickness="2" BorderBrush="Black">
+                <Grid Background="{Binding BackgroundS1}">
+                    <TextBlock Text="S1" Style="{StaticResource TitleTextblockStyle}"/>
+                    <TextBlock Text="{Binding RatioS1}" Style="{StaticResource RatioTextblockStyle}"/>                    
+                </Grid>
+            </Border>
+            <Border x:Name="S2" Grid.Row="2" Grid.Column="4" Margin="-1,-1,0,-1" BorderThickness="2" BorderBrush="Black">
+                <Grid Background="{Binding BackgroundS2}">
+                    <TextBlock Text="S2" Style="{StaticResource TitleTextblockStyle}"/>
+                    <TextBlock Text="{Binding RatioS2}" Style="{StaticResource RatioTextblockStyle}"/>
+                </Grid>
+            </Border>
+            <Border x:Name="L1" Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="3" Margin="-1,-1,0,-1" BorderThickness="2" BorderBrush="Black">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" Background="{Binding BackgroundL11}">
+                        <TextBlock Text="L11" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioL11}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                    <Grid Grid.Column="1">
+                        <Rectangle Width="1" Stroke="Gray" StrokeThickness="1"
+                                HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                                StrokeDashArray="8 13"/>
+                    </Grid>
+                    <Grid Grid.Column="2" Background="{Binding BackgroundL12}">
+                        <TextBlock Text="L12" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioL12}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                    <Grid Grid.Column="3">
+                        <Rectangle Width="1" Stroke="Gray" StrokeThickness="1"
+                                HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                                StrokeDashArray="8 13"/>
+                    </Grid>
+                    <Grid Grid.Column="4" Background="{Binding BackgroundL13}">
+                        <TextBlock Text="L13" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioL13}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Border x:Name="L2" Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="3" Margin="-1,-1,0,-1" BorderThickness="2" BorderBrush="Black">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" Background="{Binding BackgroundL21}">
+                        <TextBlock Text="L21" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioL21}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                    <Grid Grid.Column="1">
+                        <Rectangle Width="1" Stroke="Gray" StrokeThickness="1"
+                            HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                            StrokeDashArray="8 13"/>
+                    </Grid>
+                    <Grid Grid.Column="2" Background="{Binding BackgroundL22}">
+                        <TextBlock Text="L22" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioL22}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                    <Grid Grid.Column="3">
+                        <Rectangle Width="1" Stroke="Gray" StrokeThickness="1"
+                HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                StrokeDashArray="8 13"/>
+                    </Grid>
+                    <Grid Grid.Column="4" Background="{Binding BackgroundL23}">
+                        <TextBlock Text="L23" Style="{StaticResource TitleTextblockStyle}"/>
+                        <TextBlock Text="{Binding RatioL23}"  Style="{StaticResource RatioTextblockStyle}"/>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Border x:Name="DisplayScreen" Grid.Row="0" Grid.Column="2" Grid.ColumnSpan="3" Margin="-1,0,0,-1" Background="White" BorderThickness="2" BorderBrush="Black">
+                <TextBlock Text="EINK Display 1 2" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="20"/>
+            </Border>
+            <Grid Grid.Row="3" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="0,10,0,0">
+                <TextBlock Text="{Binding ContentTextblock}" FontSize="18" TextWrapping="Wrap"/>
+            </Grid>
+        </Grid>
+        <Grid x:Name="ControlPanel" Grid.Column="2">
+            <Border x:Name="ConnectButton" Background="{Binding ConnectionButtonBackground}" BorderBrush="Black" BorderThickness="1" CornerRadius="10" Width="80" Height="45" VerticalAlignment="Center" HorizontalAlignment="Center" Cursor="Hand" MouseLeftButtonUp="Connect_Clicked">
+                <TextBlock Text="Connect" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
